@@ -28,7 +28,7 @@ def log_action(func):
     return wrapper
 
 class Robot(ABC):
-    manufacturer = "Robotics"
+    manufacturer = "Anthony Robotics"
     population = 0
 
     def __init__(self, name, battery=100):
