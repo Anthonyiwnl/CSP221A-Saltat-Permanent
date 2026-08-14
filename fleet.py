@@ -15,7 +15,7 @@ class Robot(ABC):
     manufacturer = "Robotics"
     population = 0
 
-    def __init__(self, name, battery = 100):
+    def __init__(self, name, battery=100):
         self.name = name
         self._battery = 100
         self.battery = battery
@@ -48,4 +48,24 @@ class Robot(ABC):
     @abstractmethod
     def perform_task(self):
         pass
+
+class CleaningRobot(Robot):
+    def __init__(self, name, battery=100, dust_capacity=10):
+        super().__init__(name, battery)
+        self.dust_capacity = dust_capacity
+
+    def perform_task(self):
+        """Clean an area using the robot's cleaning system."""
+        self.use_battery(20)
+        return f"{self.name} cleaned the area."
+
+class DroneRobot(Robot):
+    def __init__(self, name, battery=100, max_altitude=100):
+        super().__init__(name, battery)
+        self.max_altitude = max_altitude
+
+    def perform_task(self):
+        """Fly to the assigned location and collect data."""
+        self.use_battery(35)
+        return f"{self.name} completed an aerial survey."
     
